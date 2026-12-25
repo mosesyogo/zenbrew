@@ -1,26 +1,72 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-open-sans);
+  --font-primary: var(--font-cormorant-upright);
+  --font-secondary: var(--font-open-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  /* Screen sizes */
+  --breakpoint-sm: 40rem;      /* 640px */
+  --breakpoint-md: 48rem;      /* 768px */
+  --breakpoint-lg: 60rem;      /* 960px */
+  --breakpoint-xl: 89.375rem;  /* 1430px */
+  --breakpoint-2xl: initial;
+
+  /* Colors */
+  --color-primary: #121212;    /* my guess, check the tutorial */
+  --color-secondary: #787f8a;
+  --color-accent: #c7a17a;
+  --color-accent-hover: #a08161;
+
+  /* Background images */
+  --background-image-hero_overlay: url("/assets/hero/hero-overlay.png");
+  --background-image-opening_hours: url("/assets/opening-hours/bg.png");
+  --background-image-footer: url("/assets/footer/bg.png");
+}
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 15px;
+}
+
+@layer base {
+  body {
+    @apply font-secondary text-secondary leading-relaxed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-primary font-primary;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .h1 {
+    @apply text-[70px] xl:text-[150px] leading-[1.1] font-semibold;
+  }
+
+  .h2 {
+    @apply text-[56px] xl:text-[80px] leading-[1.2] font-bold;
+  }
+
+  .lead {
+    @apply text-lg;
+  }
+
+  .btn {
+    @apply min-w-[156px] h-[54px] px-6 bg-accent hover:bg-accent-hover text-primary text-[13px] uppercase font-semibold tracking-[.15em] transition-all cursor-pointer;
+  }
+}
+
+/* swiper navigation arrow styles */
+.swiper-button-next,
+.swiper-button-prev {
+  color: var(--color-primary);
+}
+
+.swiper-button-next svg,
+.swiper-button-prev svg {
+  width: 2rem;
+  height: 2rem;
 }
