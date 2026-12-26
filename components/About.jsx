@@ -35,85 +35,76 @@ const About = () => {
   useLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    const animation = gsap.fromTo(
-      scrollableSectionRef.current,
-      { translateX: 0 },
-      {
-        translateX: "-200vw",
-        ease: "none",
-        duration: 1,
-        scrollTrigger: {
-          trigger: scrollTriggerRef.current,
-          start: "top top",
-          end: "1800vw top",
-          scrub: 0.6,
-          pin: true,
-        },
-      }
-    );
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        scrollableSectionRef.current,
+        { x: 0 },
+        {
+          x: "-200vw",
+          ease: "none",
+          duration: 1,
+          scrollTrigger: {
+            trigger: scrollTriggerRef.current,
+            start: "top top",
+            end: "1800vw top",
+            scrub: 0.6,
+            pin: true,
+          },
+        }
+      );
+    });
 
-    return () => {
-      animation.kill();
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
     <section className="overflow-hidden bg-primary">
       <div ref={scrollTriggerRef}>
-        <div
-          ref={scrollableSectionRef}
-          className="h-screen w-[300vw] flex relative"
-        >
-          {data.map((item, index) => {
-            return (
-              <div
-                key={index}
-                className="w-screen h-screen flex flex-col justify-center items-center relative"
-              >
-                <div className="container mx-auto">
-                  <div className="flex gap-[30px] relative">
-                    {/* text */}
-                    <div className="flex-1 flex flex-col justify-center items-center">
-                      <Badge containerStyles="w-[180px] h-[180px]" />
-                      <div className="max-w-[560px] text-center">
-                        {/* title */}
-                        <h2 className="h2 text-white mb-4">
-                          <span className="mr-4">
-                            {item.title.split(" ")[0]}
-                          </span>
-                          <span className="text-accent">
-                            {item.title.split(" ")[1]}
-                          </span>
-                        </h2>
-                        {/* separator */}
-                        <div className="mb-8">
-                          <Separator />
-                        </div>
-                        {/* description */}
-                        <p className="leading-relaxed mb-16 px-8 xl:px-0">
-                          {item.description}
-                        </p>
-                        {/* btn */}
-                        <button className="btn">See more</button>
+        <div ref={scrollableSectionRef} className="h-screen w-[300vw] flex relative">
+          {data.map((item, index) => (
+            <div
+              key={index}
+              className="w-screen h-screen flex flex-col justify-center items-center relative"
+            >
+              <div className="container mx-auto">
+                <div className="flex items-center gap-[30px] relative">
+                  {/* text */}
+                  <div className="flex-1 flex flex-col justify-center items-center">
+                    <Badge containerStyles="w-[clamp(90px,18vh,180px)] h-[clamp(90px,18vh,180px)]" />
+                    <div className="max-w-[560px] text-center">
+                      {/* title */}
+                      <h2 className="h2 text-white mb-2">
+                        <span className="mr-4">{item.title.split(" ")[0]}</span>
+                        <span className="text-accent">{item.title.split(" ")[1]}</span>
+                      </h2>
+                      {/* separator */}
+                      <div className="mb-4">
+                        <Separator />
                       </div>
+                      {/* description */}
+                      <p className="leading-relaxed mb-6 px-8 xl:px-0">
+                        {item.description}
+                      </p>
+                      {/* btn */}
+                      <button className="btn">See more</button>
                     </div>
-                    {/* image */}
-                    <div className="hidden xl:flex flex-1 w-full h-[70vh] relative">
-                      <Image
-                        src={item.imgSrc}
-                        fill
-                        alt=""
-                        className="object-cover"
-                        quality={100}
-                        sizes="(max-width: 1280px) 0px, 50vw"
-                        priority
-                      />
-                    </div>
+                  </div>
+                  {/* image */}
+                  <div className="hidden xl:flex flex-1 h-[70vh] relative">
+                    <Image
+                      src={item.imgSrc}
+                      fill
+                      alt=""
+                      className="object-cover"
+                      quality={100}
+                      sizes="50vw"
+                      priority
+                    />
                   </div>
                 </div>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </div>
     </section>

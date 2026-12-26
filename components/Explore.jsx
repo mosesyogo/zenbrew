@@ -53,7 +53,7 @@ const Explore = () => {
         </div>
 
         {/* Center Image */}
-        <div className="hidden lg:block relative w-[266px] h-[480px] xl:w-[322px] xl:h-[580px]">
+        <div className="hidden lg:block relative h-[min(580px,80vh)] aspect-[322/580]">
           <Image
             src="/assets/explore/cup.png"
             fill

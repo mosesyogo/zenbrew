@@ -17,7 +17,7 @@ const Hero = () => {
       <div className="container mx-auto h-full flex flex-col lg:flex-row items-center z-30 relative">
         <div data-scroll data-scroll-speed="0.4" className="flex flex-1 flex-col text-center justify-center items-center lg:pb-12 gap-10 h-full">
           <div className="flex flex-col items-center">
-          <Badge containerStyles="w-[120px] h-[120px] lg:w-[180px] lg:h-[180px]" />
+          <Badge containerStyles="w-[120px] h-[120px] xl:w-[clamp(120px,22vh,180px)] xl:h-[clamp(120px,22vh,180px)]" />
           <h1 className="h1 text-white">
             <span className="text-accent">Coffee</span> & Joy
           </h1>

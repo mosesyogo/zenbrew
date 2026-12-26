@@ -11,7 +11,7 @@
   --breakpoint-sm: 40rem;      /* 640px */
   --breakpoint-md: 48rem;      /* 768px */
   --breakpoint-lg: 60rem;      /* 960px */
-  --breakpoint-xl: 89.375rem;  /* 1430px */
+  --breakpoint-xl: 75rem;  /* 1200px */
   --breakpoint-2xl: initial;
 
   /* Colors */
@@ -43,11 +43,11 @@
 
 @layer components {
   .h1 {
-    @apply text-[70px] xl:text-[150px] leading-[1.1] font-semibold;
+    @apply text-[70px] xl:text-[clamp(90px,min(8vw,17vh),150px)] leading-[1.1] font-semibold;
   }
 
   .h2 {
-    @apply text-[56px] xl:text-[80px] leading-[1.2] font-bold;
+    @apply text-[56px] xl:text-[clamp(56px,5vw,80px)] leading-[1.2] font-bold;
   }
 
   .lead {
